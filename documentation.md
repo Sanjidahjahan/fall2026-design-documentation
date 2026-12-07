@@ -39,4 +39,14 @@ title: Project Documentation
     </div>
   </a>
 
+  <a href="projects/knicks-scoreboard-dial.html" class="project-card">
+    <img src="images/project-cards/democard4.gif" alt="Knicks Scoreboard Dial">
+    <div class="project-card-content">
+      <span class="project-number">04 / INTERACTIVE DEVICES</span>
+      <h2>Knicks Scoreboard Dial</h2>
+      <p>An interactive Knicks scoreboard built with an ESP32, TFT display, servo motor, and Ball Don't Lie API.</p>
+      <span class="project-link">Explore Project ↗</span>
+    </div>
+  </a>
+
 </div>
