@@ -828,41 +828,34 @@ code {
 
 .project-media {
   width: 100%;
-  max-width: 780px;
-  height: 480px;
+  max-width: 750px;
+  height: auto;
   margin: 20px auto;
-  border-radius: 12px;
-  overflow: hidden;
-  background: rgba(80, 80, 50, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  background: transparent;
 }
 
 .project-media img {
-  width: 750px;
-  height: 450px;
-  object-fit: cover;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
   border-radius: 12px;
 }
 
 .project-video {
   width: 100%;
-  max-width: 780px;
-  height: 480px;
+  max-width: 750px;
+  height: auto;
   margin: 20px auto;
-  border-radius: 12px;
-  overflow: hidden;
-  background: rgba(80, 80, 50, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  background: transparent;
 }
 
 .project-video video {
-  width: 750px;
-  height: 450px;
-  object-fit: cover;
+  display: block;
+  width: 100%;
+  height: auto;
   border-radius: 12px;
 }
 
