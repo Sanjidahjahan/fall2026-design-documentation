@@ -5,7 +5,7 @@ title: Knicks Scoreboard Dial
 
 ### Artistic Vision
 
-For this project, I wanted to create something that combines my interest in basketball with physical computing. I designed a Knicks scoreboard that retrieves game information online and uses a servo motor to show the result of each game. My goal was to make a scoreboard that does more than display scores by giving the game result a physical movement.
+For this project, I combined my interest in basketball with physical computing to build a Knicks scoreboard.  I designed a Knicks scoreboard that pulls game information online and uses a servo motor to display each game's result. Rather than just showing numbers, I wanted to bring each game's result to life through a physical movement.
 
 <div class="project-media">
   <img src="../images/knicks-scoreboard-dial/final-project.jpg" alt="Final Knicks Scoreboard Dial project">
@@ -13,7 +13,7 @@ For this project, I wanted to create something that combines my interest in bask
 
 ### Design Decisions
 
-I used an ESP32 TTGO T-Display to show the Knicks' game information. The screen displays the team names, scores, and game status. I also added a result margin so I could see how many points the Knicks won or lost by.
+I used an ESP32 T-Display to show the Knicks' game information. The screen displays the team names, scores, and game status. I also added a result margin so I could see how many points the Knicks won or lost by.
 
 The display has a simple layout with the title "NYK GAME CENTER" at the top, followed by the game information.
 
@@ -25,7 +25,7 @@ The display has a simple layout with the title "NYK GAME CENTER" at the top, fol
 
 ### Hardware Assembly
 
-The main components for this project were the ESP32 TTGO T-Display and an SG90 servo motor. The servo is connected to GPIO 27 and moves to different angles depending on the Knicks' result. I assembled the components and created a custom stand to hold the display and servo together.
+The core components for this project are an ESP32 T-Display and an SG90 servo motor. I wired the servo to GPIO 27, so that it rotates to specific angles to physically indicate the outcome of each Knicks game. After wiring the electronics, I assembled the components and mounted them onto a 3D-printed stand, fabricated using an STL template provided by my professor, to hold the display and servo together as a single unit.
 
 <h4>Hardware Setup</h4>
 
@@ -35,7 +35,7 @@ The main components for this project were the ESP32 TTGO T-Display and an SG90 s
 
 ### 3D Modeling
 
-I designed a custom servo horn and stand in Onshape to connect the servo to the physical scoreboard. I had to consider the size and placement of the servo so that the horn could fit properly and move without interfering with the rest of the design.
+To connect the servo motor to the physical scoreboard indicator, I designed a custom servo horn in Onshape. When modeling the part, I had to account for the exact dimensions and placement of the servo so the horn would fit securely onto the shaft and rotate freely without colliding with the stand or display.
 
 [View my 3D model in Onshape](https://cad.onshape.com/documents/07e330c8527578d1b13bce04/w/20f74e2efaee1405556ac881/e/250894247e1d3a03558ff861?renderMode=0&uiState=6b17375e9a86573994d31621)
 
@@ -51,7 +51,7 @@ I designed a custom servo horn and stand in Onshape to connect the servo to the 
 
 <h4>3D Printing</h4>
 
-After finishing the design, I prepared the parts in Cura before 3D printing them. I checked the print settings to make sure the parts would print properly and fit the servo assembly.
+Once the modeling was done, I sliced the STL files in Ultimaker Cura to prepare them for 3D printing. I adjusted the print and support settings to make sure the custom horn would print cleanly with the dimensional accuracy needed to fit onto the servo assembly.
 
 <div class="project-media">
   <img src="../images/knicks-scoreboard-dial/cura-print-settings.jpeg" alt="Cura 3D printing settings">
@@ -59,24 +59,22 @@ After finishing the design, I prepared the parts in Cura before 3D printing them
 
 ### Technical Process
 
-I programmed the ESP32 using the Arduino IDE and connected it to Wi-Fi so it could retrieve Knicks game information from the Ball Don't Lie API. I used the ArduinoJson library to read the API response and extract the Knicks' score, the opponent's score, and the game status.
+I programmed the ESP32 in the Arduino IDE and connected it to Wi-Fi to retrieve New York Knicks game data from the Ball Don't Lie API. Using the ArduinoJson library, the code reads the API response to pull the Knicks' score, the opponent's score, and the current game status.
 
-The TFT_eSPI library controls the scoreboard display, which updates with the latest game information. I also used the ESP32Servo library to control the SG90 servo motor.
-
-The servo moves to a different angle depending on the game result:
+To handle the outputs, I used the TFT_eSPI library to render the live scoreboard on the display and the ESP32Servo library to control the SG90 motor. Based on the game status, the servo rotates to a specific angle:
 
 - **Knicks win:** 45°
 - **Knicks loss:** 130°
 - **Tie:** 0°
 - **Waiting for a completed result:** 90°
 
-This lets the scoreboard show the game information on the screen while the servo provides a physical way to represent the result.
+This lets the scoreboard show the game information on the display screen, while the servo provides a physical way to show the result.
 
 ### Technical Challenges
 
-One challenge was getting the API information to display correctly on the screen. I had to make sure the ESP32 could connect to Wi-Fi, send the API request, and properly read the response. I also had to troubleshoot the servo positions so that each result moved to the correct angle.
+One of the biggest challenges I faced was getting the API data to show up properly on the screen. I had to make sure the ESP32 stayed connected to Wi-Fi, sent the right requests, and read the game data without leaving the display blank. I also spent time testing and adjusting the servo angles in my code so the pointer actually lined up with each game result.
 
-Another part I had to work through was designing a servo horn that would fit the SG90 motor. I used Onshape to adjust the design and Cura to prepare it for printing.
+On the physical side, designing a servo horn that actually fit the SG90 motor took some trial and error. I adjusted the dimensions in Onshape and tweaked my slicing settings in Cura, so the final 3D print would hold onto the motor shaft securely.
 
 <h4>Final Module 4 Project Video</h4>
 
@@ -89,12 +87,14 @@ Another part I had to work through was designing a servo horn that would fit the
 
 ### AI Support Used
 
-I used ChatGPT for coding assistance and troubleshooting during this project. It helped me understand parts of my code, work through API and hardware issues, and make adjustments to the servo and 3D model.
+During this project, I used ChatGPT for coding help and troubleshooting. It helped me understand different parts of my code, work through API and hardware issues, and figure out adjustments for the servo and 3D model.
 
-Some examples of prompts I used were: "How should I measure and size my custom servo horn so it fits the SG90 servo?" and "How can I filter the Ball Don't Lie API to retrieve only the Knicks' game information for the current season?"
+A few examples of prompts I asked were:
 
-I also asked, "How can I troubleshoot the servo angles for Knicks wins, losses, and ties so it moves to the correct position for each result?" I used the suggestions to make changes and tested them with my project.
+- **"How should I size the cross-shaped cutout on the back of my 3D print so it clicks tightly onto the SG90 servo horn?"** 
+- **"I'm getting too many games back from my Ball Don't Lie API call. How can I filter it and narrow it down to one team and season?"** 
+- **"When my 3D-printed dial turns to show a win, loss, or tie, the label stops at a slight angle. How can I test different degree values to get each section lined up properly?"** 
 
 ### Project Repository
 
-[Click here to view the Knicks Scoreboard Dial GitHub repository](https://github.com/Sanjidahjahan/Knicks-Scoreboard-Dial)
+[Click here to view my Knicks Scoreboard Dial GitHub repository](https://github.com/Sanjidahjahan/Knicks-Scoreboard-Dial)
