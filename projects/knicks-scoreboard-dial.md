@@ -89,11 +89,11 @@ On the physical side, designing a servo horn that actually fit the SG90 motor to
 
 During this project, I used ChatGPT for coding help and troubleshooting. It helped me understand different parts of my code, work through API and hardware issues, and figure out adjustments for the servo and 3D model.
 
-A few examples of prompts I asked were:
+**A few examples of prompts I asked were:**
 
-- **"How should I size the cross-shaped cutout on the back of my 3D print so it clicks tightly onto the SG90 servo horn?"** 
-- **"I'm getting too many games back from my Ball Don't Lie API call. How can I filter it and narrow it down to one team and season?"** 
-- **"When my 3D-printed dial turns to show a win, loss, or tie, the label stops at a slight angle. How can I test different degree values to get each section lined up properly?"** 
+- "How should I size the cross-shaped cutout on the back of my 3D print so it clicks tightly onto the SG90 servo horn?"
+- "I'm getting too many games back from my Ball Don't Lie API call. How can I filter it and narrow it down to one team and season?" 
+- "When my 3D-printed dial turns to show a win, loss, or tie, the label stops at a slight angle. How can I test different degree values to get each section lined up properly?"
 
 ### Project Repository
 
