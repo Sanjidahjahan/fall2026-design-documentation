@@ -56,10 +56,6 @@ The TFT display is placed behind a cutout in a paper envelope so that the screen
   <img src="../images/ocean-generative-art/installation-closeup.jpg" alt="Screen close-up">
 </div>
 
-<div class="project-media">
-  <img src="../images/ocean-generative-art/installation-wired.jpg" alt="Wired installation">
-</div>
-
 ### Project Repository
 
 [Click for Ocean Generative Art GitHub repository](https://github.com/Sanjidahjahan/Ocean-Generative-Art)
