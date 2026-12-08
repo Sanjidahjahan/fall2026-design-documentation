@@ -70,6 +70,46 @@ To handle the outputs, I used the TFT_eSPI library to render the live scoreboard
 
 This lets the scoreboard show the game information on the display screen, while the servo provides a physical way to show the result.
 
+### Servo Movement Based on Game Results
+
+One of the most important parts of my code is how the ESP32 determines the Knicks' game result and translates it into physical movement. After retrieving the latest game data from the API, the code compares the Knicks' score with the opponent's score. It then uses that difference to decide which position the servo should move to.
+
+```cpp
+// CHECK GAME RESULT
+int difference = knicksScore - opponentScore;
+
+String result = "TIED";
+
+if (difference > 0) {
+  result = "WIN";
+}
+else if (difference < 0) {
+  result = "LOSE";
+}
+
+// CHECK IF GAME IS FINAL
+bool isFinal = (statusState == "final" || gameStatus == "Final");
+
+// SERVO MOVEMENT
+if (isFinal) {
+  if (difference > 0) {
+    resultServo.write(WIN_ANGLE);
+  }
+  else if (difference < 0) {
+    resultServo.write(LOSE_ANGLE);
+  }
+  else {
+    resultServo.write(TIED_ANGLE);
+  }
+} else {
+  resultServo.write(WAITING_ANGLE);
+}
+```
+
+The code first calculates the point difference between the Knicks and their opponent. A positive difference means the Knicks won, while a negative difference means they lost. If the scores are equal, the result is tied. It also checks whether the game is officially finished before moving the servo to a final result position. If the game is still upcoming or in progress, the dial stays in its waiting position.
+
+I had to test and adjust the servo angles to make sure each result lined up with the correct label on the physical dial. This was important because the code could identify the right result, but the physical movement also needed to match what was printed on the scoreboard.
+
 ### Technical Challenges
 
 One of the biggest challenges I faced was getting the API data to show up properly on the screen. I had to make sure the ESP32 stayed connected to Wi-Fi, sent the right requests, and read the game data without leaving the display blank. I also spent time testing and adjusting the servo angles in my code so the pointer actually lined up with each game result.
