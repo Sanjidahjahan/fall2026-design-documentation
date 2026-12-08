@@ -849,6 +849,10 @@ code {
   margin: 0;
 }
 
+.project-detail-page main img {
+  margin-left: 0;
+  margin-right: 0;
+}
 
 
 
