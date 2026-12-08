@@ -131,6 +131,10 @@ body {
   background: linear-gradient(145deg, #E5F0F5, #F5EDFA);
 }
 
+.page-knicks-scoreboard-dial {
+  background: linear-gradient(145deg, #FCE5E8, #FFF0D9);
+}
+
 /* =========================================
    NAVIGATION
    ========================================= */
