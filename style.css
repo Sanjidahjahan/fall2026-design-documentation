@@ -826,37 +826,30 @@ code {
 
 }
 
-.project-media {
-  width: 100%;
-  max-width: 750px;
-  height: auto;
-  margin: 20px auto;
-  display: block;
-  background: transparent;
-}
-
-.project-media img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  border-radius: 12px;
-}
-
+.project-media,
 .project-video {
   width: 100%;
   max-width: 750px;
-  height: auto;
-  margin: 20px auto;
+  height: 450px;
+  margin: 20px 0;
   display: block;
   background: transparent;
 }
 
+.project-media img,
 .project-video video {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   border-radius: 12px;
+}
+
+.project-media img {
+  object-fit: cover;
+}
+
+.project-video video {
+  object-fit: contain;
 }
 
 
