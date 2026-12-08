@@ -828,8 +828,8 @@ code {
 
 .project-media {
   width: 100%;
-  max-width: 850px;
-  height: 550px;
+  max-width: 780px;
+  height: 480px;
   margin: 20px auto;
   border-radius: 12px;
   overflow: hidden;
@@ -848,8 +848,8 @@ code {
 
 .project-video {
   width: 100%;
-  max-width: 850px;
-  height: 550px;
+  max-width: 780px;
+  height: 480px;
   margin: 20px auto;
   border-radius: 12px;
   overflow: hidden;
